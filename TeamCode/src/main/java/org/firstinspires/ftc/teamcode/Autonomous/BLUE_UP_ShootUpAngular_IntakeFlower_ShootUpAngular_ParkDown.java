@@ -25,6 +25,14 @@ import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.seattlesolvers.solverslib.command.CommandScheduler;
+
+import org.firstinspires.ftc.teamcode.Camera.CamaraSubsystem;
+import org.firstinspires.ftc.teamcode.Intake.IntakeAutonomousCommand;
+import org.firstinspires.ftc.teamcode.Intake.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.Intake.servo.IntakeServoSubsystem;
+import org.firstinspires.ftc.teamcode.Shooter.ShooterAutonomousCommand;
+import org.firstinspires.ftc.teamcode.Shooter.ShooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(
@@ -42,9 +50,22 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
   private int pathState; // Current autonomous path state (state machine)
   private ElapsedTime pathTimer; // Timer for path state machine
   private Paths paths; // Paths defined in the Paths class
+  ShooterSubsystem shooterSubsystem;
+  IntakeSubsystem intakeSubsystem;
+  ShooterAutonomousCommand shooterAutonomousCommand;
+  IntakeAutonomousCommand intakeAutonomousCommand;
+  IntakeServoSubsystem intakeServoSubsystem;
+  CamaraSubsystem camaraSubsystem;
 
   @Override
   public void init() {
+    CommandScheduler.getInstance().reset();
+    shooterSubsystem = new ShooterSubsystem(hardwareMap);
+    intakeSubsystem = new IntakeSubsystem(hardwareMap);
+    intakeServoSubsystem = new IntakeServoSubsystem(hardwareMap);
+    camaraSubsystem = new CamaraSubsystem(hardwareMap, telemetry);
+    shooterAutonomousCommand = new ShooterAutonomousCommand(shooterSubsystem, intakeSubsystem);
+    intakeAutonomousCommand = new IntakeAutonomousCommand(intakeSubsystem, shooterSubsystem);
     panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     // ...
     panelsTelemetry.debug("Status", "Initialized");
@@ -59,6 +80,7 @@ public class BLUE_UP_ShootUpAngular_IntakeFlower_ShootUpAngular_ParkDown
 
   @Override
   public void loop() {
+    CommandScheduler.getInstance().run();
     follower.update(); // Update follower
     pathState = autonomousPathUpdate(); // Update autonomous state machine
 

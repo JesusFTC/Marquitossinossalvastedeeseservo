@@ -170,7 +170,6 @@ public class BLUE_DOWN_ShootDown_IntakeFlower_ShootUp_IntakeFlower_Park
         }
         break;
       case 2:
-        intakeServoSubsystem.start();
         follower.follow(paths.line1);
         setPathState(3);
         break;

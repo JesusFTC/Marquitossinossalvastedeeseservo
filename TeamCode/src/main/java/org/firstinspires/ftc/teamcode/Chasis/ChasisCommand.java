@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Chasis;
 
 import com.seattlesolvers.solverslib.command.CommandBase;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
+import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 public class ChasisCommand extends CommandBase {
     private final ChasisSusbystem chasisSusbystem;
@@ -25,6 +26,13 @@ public class ChasisCommand extends CommandBase {
                                                 controller.getRightX());
     }
 
+    public void slow() {
+        if(controller.getButton(GamepadKeys.Button.RIGHT_STICK_BUTTON)){
+        chasisSusbystem.motorConversions(controller.getLeftX() / 2,
+                controller.getLeftY() / 2,
+                controller.getRightX() / 2);
+        }
+    }
     @Override
     public void end(boolean interrupted) {
     }

@@ -17,10 +17,10 @@ public class ChasisSusbystem extends SubsystemBase {
     private PIDController pidRotation;
     private double outputPID;
 
-    // --- Variables para el Heading Lock ---
-    private double targetHeading = 0;    // El ángulo que queremos mantener
-    private boolean lockEnabled = false; // Indica si el bloqueo está activo
-    private final double Kp = 0.01; //0.02      // Constante de proporcionalidad (ajustar si oscila mucho)
+    // --- Heading Lock ---
+    private double targetHeading = 0;
+    private boolean lockEnabled = false;
+    private final double Kp = 0.01; //0.02
     // ---------------------------------------
 
 
@@ -39,7 +39,6 @@ public class ChasisSusbystem extends SubsystemBase {
         br_motor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
 
         pidRotation = new PIDController(0.02,0,0);
-       // pidRotation.setSetPoint(90);
 
         fl_motor.setInverted(true);
         fr_motor.setInverted(false);
@@ -51,8 +50,7 @@ public class ChasisSusbystem extends SubsystemBase {
     public void setLock(boolean enabled) {
         this.lockEnabled = enabled;
         if (enabled) {
-            // Al activar el lock, capturamos la orientación actual como objetivo
-            this.targetHeading = 0;//heading.getHeading(AngleUnit.DEGREES);
+            this.targetHeading = 0;
         }
     }
 
@@ -64,13 +62,11 @@ public class ChasisSusbystem extends SubsystemBase {
 
         double currentHeading = heading.getHeading(AngleUnit.DEGREES);
         double botHeading = Math.toRadians(currentHeading);
+
         // --- Lógica de Heading Lock ---
         if (lockEnabled) {
             double error = targetHeading - currentHeading;
 
-            // Normalizamos el error para que esté entre -180 y 180 grados
-          //  while (error > 180) error -= 360;
-           // while (error < -180) error += 360;
             rx = 0;
             outputPID = pidRotation.calculate(heading.getHeading(AngleUnit.DEGREES));
         }
@@ -101,7 +97,6 @@ public class ChasisSusbystem extends SubsystemBase {
     }
 
     public double getOutPID(){
-
         return outputPID;
     }
     public void stop() {
